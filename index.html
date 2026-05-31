@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ไทยช่วยไทย พลัส 60/40</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --blue: #1565C0;
+      --blue-bg: #EEF4FF;
+      --green: #2E7D32;
+      --green-bg: #F0FAF0;
+      --orange: #C04B00;
+      --orange-bg: #FFF5EE;
+      --gray: #6B7280;
+      --gray-bg: #F3F4F6;
+      --border: #E5E7EB;
+      --text: #111827;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background: #F9FAFB;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 48px;
+    }
+
+    /* ── Card ── */
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+      overflow: hidden;
+    }
+
+    /* ── Header ── */
+    .header {
+      padding: 20px 20px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+    .header-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--blue);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .header-sub {
+      font-size: 12px;
+      color: var(--gray);
+    }
+
+    /* ── Tabs ── */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .tab {
+      padding: 9px 8px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.18s ease;
+      line-height: 1.4;
+    }
+    .tab .tab-sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      margin-top: 1px;
+      color: #9CA3AF;
+    }
+    .tab.active {
+      border-color: var(--blue);
+      background: var(--blue-bg);
+      color: var(--blue);
+    }
+    .tab.active .tab-sub { color: #4B7FCC; }
+
+    /* ── Body ── */
+    .body {
+      padding: 16px;
+    }
+
+    /* ── Input ── */
+    .input-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gray);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+      display: block;
+    }
+    .input-wrap {
+      position: relative;
+    }
+    .input-field {
+      width: 100%;
+      padding: 12px 44px 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text);
+      background: #FAFAFA;
+      outline: none;
+      -moz-appearance: textfield;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .input-field::-webkit-outer-spin-button,
+    .input-field::-webkit-inner-spin-button { -webkit-appearance: none; }
+    .input-field:focus {
+      border-color: var(--blue);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(21,101,192,0.1);
+    }
+    .input-unit {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray);
+      pointer-events: none;
+    }
+
+    /* ── Presets ── */
+    .presets {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .preset {
+      flex: 1;
+      padding: 6px 4px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gray);
+      cursor: pointer;
+      transition: all 0.15s;
+      text-align: center;
+    }
+    .preset:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+      background: var(--blue-bg);
+    }
+
+    /* ── Alert ── */
+    .alert {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 12px;
+      background: var(--orange-bg);
+      border: 1px solid #FFCCAA;
+      border-left: 3px solid var(--orange);
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--orange);
+      line-height: 1.5;
+    }
+    .alert.show { display: block; }
+
+    /* ── Results ── */
+    .results {
+      margin-top: 14px;
+    }
+
+    /* Empty */
+    .empty {
+      text-align: center;
+      padding: 18px 0 8px;
+      color: #D1D5DB;
+      font-size: 13px;
+    }
+
+    /* Result rows */
+    .result-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 6px;
+    }
+    .result-row.gov  { background: var(--green-bg); }
+    .result-row.user { background: var(--blue-bg); }
+
+    .row-label { font-size: 13px; font-weight: 600; }
+    .row-label.green { color: var(--green); }
+    .row-label.blue  { color: var(--blue); }
+    .row-sub { font-size: 11px; color: var(--gray); margin-top: 2px; }
+
+    .row-val {
+      font-size: 22px;
+      font-weight: 700;
+      text-align: right;
+    }
+    .row-val .unit { font-size: 12px; font-weight: 600; margin-left: 2px; }
+    .row-val.green { color: var(--green); }
+    .row-val.blue  { color: var(--blue); }
+
+    /* Total row */
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 2px 4px;
+    }
+    .total-label { font-size: 12px; color: var(--gray); font-weight: 600; }
+    .total-val   { font-size: 15px; font-weight: 700; color: var(--text); }
+
+    /* Progress */
+    .prog-wrap { margin-top: 10px; }
+    .prog-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    .prog-track {
+      height: 8px;
+      background: var(--gray-bg);
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+    }
+    .prog-green {
+      height: 100%;
+      background: var(--green);
+      transition: width 0.4s cubic-bezier(.4,0,.2,1);
+    }
+    .prog-blue {
+      height: 100%;
+      background: var(--blue);
+      transition: width 0.4s cubic-bezier(.4,0,.2,1);
+    }
+
+    /* ── Footer ── */
+    .footer {
+      padding: 12px 16px 16px;
+      border-top: 1px solid var(--border);
+      margin-top: 14px;
+    }
+    .note-expire {
+      font-size: 12px;
+      font-weight: 700;
+      color: #B91C1C;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .note-time {
+      font-size: 12px;
+      color: var(--gray);
+      text-align: center;
+    }
+    .note-time strong { color: var(--blue); font-weight: 700; }
+
+    /* ── Credit ── */
+    .credit {
+      margin-top: 18px;
+      font-size: 11px;
+      color: #9CA3AF;
+      text-align: center;
+    }
+    .credit strong { color: #6B7280; }
+  </style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-top">
+      <span class="header-title">ไทยช่วยไทย พลัส</span>
+      <span class="badge">60 / 40</span>
+    </div>
+    <div class="header-sub">รัฐจ่าย 60% · เราจ่าย 40% · ผ่านแอปเป๋าตัง</div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab active" id="tab-daily" onclick="switchTab('daily')">
+      รายวัน
+      <span class="tab-sub">สูงสุด 333 บาท</span>
+    </button>
+    <button class="tab" id="tab-monthly" onclick="switchTab('monthly')">
+      รายเดือน
+      <span class="tab-sub">สูงสุด 1,667 บาท</span>
+    </button>
+  </div>
+
+  <!-- Body -->
+  <div class="body">
+
+    <!-- Input -->
+    <label class="input-label" for="input-amount">ราคาสินค้า / บริการ</label>
+    <div class="input-wrap">
+      <input
+        type="number"
+        id="input-amount"
+        class="input-field"
+        placeholder="0"
+        min="0"
+        step="1"
+        oninput="calculate()"
+        autocomplete="off"
+      />
+      <span class="input-unit">บาท</span>
+    </div>
+
+    <!-- Presets -->
+    <div class="presets" id="preset-grid"></div>
+
+    <!-- Alert -->
+    <div class="alert" id="alert-box" id="alert-text"></div>
+
+    <!-- Results -->
+    <div class="results" id="results">
+
+      <div class="empty" id="empty-state">
+        กรอกราคาสินค้าเพื่อดูผลลัพธ์
+      </div>
+
+      <div id="result-card" style="display:none;">
+
+        <div class="result-row gov">
+          <div>
+            <div class="row-label green">รัฐช่วยจ่าย</div>
+            <div class="row-sub" id="lbl-gov-sub">60%</div>
+          </div>
+          <div class="row-val green" id="val-gov">—<span class="unit">บาท</span></div>
+        </div>
+
+        <div class="result-row user">
+          <div>
+            <div class="row-label blue">เราต้องจ่าย</div>
+            <div class="row-sub" id="lbl-user-sub">40%</div>
+          </div>
+          <div class="row-val blue" id="val-user">—<span class="unit">บาท</span></div>
+        </div>
+
+        <div class="total-row">
+          <span class="total-label">ยอดรวม</span>
+          <span class="total-val" id="val-total">—</span>
+        </div>
+
+        <div class="prog-wrap">
+          <div class="prog-labels">
+            <span style="color:var(--green)" id="prog-lbl-gov">รัฐ 60%</span>
+            <span style="color:var(--blue)"  id="prog-lbl-user">เรา 40%</span>
+          </div>
+          <div class="prog-track">
+            <div class="prog-green" id="prog-green" style="width:60%"></div>
+            <div class="prog-blue"  id="prog-blue"  style="width:40%"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <div class="note-expire">* ต้องใช้ให้หมดภายในเดือน ไม่สามารถทบยอดได้ *</div>
+      <div class="note-time">สแกนสิทธิได้ <strong>06:00 – 23:00 น.</strong></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Credit -->
+<hr style="border: none; border-top: 0.5px solid #E5E7EB; margin-top: 16px;">
+<div style="display: flex; justify-content: space-between; padding: 12px 0;
+            font-size: 12px; color: #6B7280;">
+  <span>© 2025 เว็บนี้ถูก</span>
+  <span>พัฒนาโดย <strong style="color: #111827; font-weight: 600;">นาย นรวิชญ์ แสงรัตน์</strong></span>
+</div>
+
+<script>
+  let currentMode = 'daily';
+
+  const CONFIG = {
+    daily: {
+      maxGov: 200,
+      maxTotal: 333,
+      alertText: 'ยอดเกินโควตารายวัน — รัฐช่วยสูงสุด 200 บาท/วัน ส่วนที่เกินคุณจ่ายเอง',
+      presets: [100, 200, 333, 500]
+    },
+    monthly: {
+      maxGov: 1000,
+      maxTotal: 1667,
+      alertText: 'ยอดเกินโควตารายเดือน — รัฐช่วยสูงสุด 1,000 บาท/เดือน ส่วนที่เกินคุณจ่ายเอง',
+      presets: [500, 1000, 1667, 2500]
+    }
+  };
+
+  function switchTab(mode) {
+    currentMode = mode;
+    document.getElementById('tab-daily').classList.toggle('active', mode === 'daily');
+    document.getElementById('tab-monthly').classList.toggle('active', mode === 'monthly');
+    document.getElementById('input-amount').value = '';
+    resetResult();
+    hideAlert();
+    renderPresets(mode);
+  }
+
+  function renderPresets(mode) {
+    const cfg = CONFIG[mode];
+    document.getElementById('preset-grid').innerHTML = cfg.presets.map(v =>
+      `<button class="preset" onclick="setPreset(${v})">${v.toLocaleString('th-TH')}</button>`
+    ).join('');
+  }
+
+  function setPreset(val) {
+    document.getElementById('input-amount').value = val;
+    calculate();
+  }
+
+  function calculate() {
+    const raw = parseFloat(document.getElementById('input-amount').value);
+    if (isNaN(raw) || raw <= 0) { resetResult(); hideAlert(); return; }
+
+    const cfg = CONFIG[currentMode];
+    let gov, user;
+
+    if (raw <= cfg.maxTotal) {
+      gov  = raw * 0.6;
+      user = raw * 0.4;
+      hideAlert();
+    } else {
+      gov  = cfg.maxGov;
+      user = raw - cfg.maxGov;
+      showAlert(cfg.alertText);
+    }
+
+    showResult(gov, user, raw);
+  }
+
+  function showResult(gov, user, total) {
+    document.getElementById('empty-state').style.display = 'none';
+    document.getElementById('result-card').style.display = 'block';
+
+    document.getElementById('val-gov').innerHTML   = `${fmt(gov)}<span class="unit">บาท</span>`;
+    document.getElementById('val-user').innerHTML  = `${fmt(user)}<span class="unit">บาท</span>`;
+    document.getElementById('val-total').textContent = `${fmt(total)} บาท`;
+
+    const govPct  = (gov  / total * 100);
+    const userPct = (user / total * 100);
+
+    document.getElementById('prog-green').style.width = govPct.toFixed(1) + '%';
+    document.getElementById('prog-blue').style.width  = userPct.toFixed(1) + '%';
+    document.getElementById('prog-lbl-gov').textContent  = `รัฐ ${govPct.toFixed(0)}%`;
+    document.getElementById('prog-lbl-user').textContent = `เรา ${userPct.toFixed(0)}%`;
+
+    const isOver = total > CONFIG[currentMode].maxTotal;
+    document.getElementById('lbl-gov-sub').textContent  = isOver ? `${CONFIG[currentMode].maxGov} บาท (สูงสุด)` : '60%';
+    document.getElementById('lbl-user-sub').textContent = isOver ? '40% + ส่วนเกิน' : '40%';
+  }
+
+  function resetResult() {
+    document.getElementById('empty-state').style.display = 'block';
+    document.getElementById('result-card').style.display = 'none';
+  }
+
+  function showAlert(text) {
+    const box = document.getElementById('alert-box');
+    box.textContent = text;
+    box.classList.remove('show');
+    void box.offsetWidth;
+    box.classList.add('show');
+  }
+
+  function hideAlert() {
+    document.getElementById('alert-box').classList.remove('show');
+  }
+
+  function fmt(n) {
+    return n.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  renderPresets('daily');
+</script>
+</body>
+</html>
